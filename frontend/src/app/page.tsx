@@ -683,7 +683,13 @@ export default function Home() {
           </div>
         </header>
 
-        <div className="page-content">
+        {/* DIUBAH: ditambah class "inventory-theme" yang hanya aktif di halaman Inventory,
+          supaya tema kuning tidak mengubah Dashboard. Sebelumnya: className="page-content" */}
+        <div
+          className={`page-content ${
+            activePage === "inventory" ? "inventory-theme" : ""
+          }`}
+        >
           {error && (
             <div className="alert alert-error">
               <span>!</span>

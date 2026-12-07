@@ -1046,3 +1046,404 @@ tbody tr:hover {
     padding: 18px;
   }
 }
+
+
+
+
+/* =========================================================================
+   TEMA INVENTORY: KUNING TERANG & PUTIH
+   -------------------------------------------------------------------------
+   CARA PAKAI
+   Tempel SELURUH blok ini di PALING BAWAH file globals.css.
+   Jangan mengubah aturan lama yang ada di atasnya.
+
+   KENAPA AMAN UNTUK DASHBOARD DAN SIDEBAR
+   Semua aturan di bawah diawali ".inventory-theme". Class ini hanya dipasang
+   oleh page.tsx saat halaman Inventory dibuka, jadi Dashboard dan sidebar
+   tidak ikut berubah.
+
+   TANDA PERUBAHAN
+   DIUBAH = mengganti tampilan yang sudah ada (warna / ukuran), nilai lama
+            ditulis di komentar
+   BARU   = gaya yang sebelumnya belum ada di CSS
+   ========================================================================= */
+
+
+/* -------------------------------------------------------------------------
+   1. VARIABEL WARNA
+   ------------------------------------------------------------------------- */
+
+/* BARU: variabel warna tema. Mau ganti warna? Cukup ubah di sini. */
+.inventory-theme {
+  --iv-yellow: #ffc800;        /* kuning terang utama */
+  --iv-yellow-hover: #f2b800;  /* kuning saat kursor di atas tombol */
+  --iv-yellow-soft: #fff8d6;   /* kuning sangat muda untuk latar */
+  --iv-yellow-line: #ffe27a;   /* kuning muda untuk garis tepi */
+  --iv-gold-text: #8a6500;     /* emas tua, untuk teks kecil agar terbaca di atas putih */
+  --iv-ink: #1f2430;           /* teks gelap di atas latar kuning */
+}
+
+
+/* -------------------------------------------------------------------------
+   2. NOTIFIKASI (ditambah / diupdate / dihapus)
+   ------------------------------------------------------------------------- */
+
+/* DIUBAH: huruf notifikasi 11px -> 14px (berlaku untuk sukses dan error) */
+.inventory-theme .alert {
+  font-size: 14px;
+  padding: 15px 18px;
+}
+
+/* DIUBAH: notifikasi sukses, sebelumnya hijau (#eaf8f1 / teks #23845f),
+   sekarang kuning terang. Notifikasi error tetap merah. */
+.inventory-theme .alert-success {
+  background: var(--iv-yellow-soft);
+  color: #5c4300;
+  border: 1px solid var(--iv-yellow);
+  border-left: 6px solid var(--iv-yellow);
+}
+
+/* DIUBAH: ikon centang di notifikasi sukses jadi bulatan kuning */
+.inventory-theme .alert-success span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--iv-yellow);
+  color: var(--iv-ink);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+
+/* -------------------------------------------------------------------------
+   3. JUDUL HALAMAN
+   ------------------------------------------------------------------------- */
+
+/* DIUBAH: teks kecil "PRODUCT MANAGEMENT", sebelumnya oranye (#e87939),
+   sekarang emas tua; ukuran 10px -> 11px */
+.inventory-theme .eyebrow {
+  color: var(--iv-gold-text);
+  font-size: 11px;
+}
+
+/* DIUBAH: judul besar 27px -> 32px */
+.inventory-theme .page-heading h1 {
+  font-size: 32px;
+}
+
+/* DIUBAH: kalimat deskripsi 12px -> 14px */
+.inventory-theme .page-heading p {
+  font-size: 14px;
+}
+
+
+/* -------------------------------------------------------------------------
+   4. KARTU TABEL "ALL PRODUCTS"
+   ------------------------------------------------------------------------- */
+
+/* BARU: garis kuning tebal di tepi atas kartu tabel */
+.inventory-theme .inventory-panel {
+  border-top: 5px solid var(--iv-yellow);
+}
+
+/* DIUBAH: judul kartu 15px -> 18px, deskripsi 10px -> 12px */
+.inventory-theme .panel-heading h2 {
+  font-size: 18px;
+}
+
+.inventory-theme .panel-heading p {
+  font-size: 12px;
+}
+
+/* DIUBAH: kotak pencarian lebih besar (235px -> 290px, tinggi 36px -> 42px),
+   huruf 10px -> 13px */
+.inventory-theme .search-box {
+  width: 290px;
+  height: 42px;
+}
+
+.inventory-theme .search-box input {
+  font-size: 13px;
+}
+
+/* BARU: saat kotak pencarian diklik, tepinya menyala kuning */
+.inventory-theme .search-box:focus-within {
+  border-color: var(--iv-yellow);
+  box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.3);
+}
+
+/* DIUBAH: tombol refresh 36px -> 42px; saat disorot jadi kuning muda */
+.inventory-theme .refresh-button {
+  width: 42px;
+  height: 42px;
+}
+
+.inventory-theme .refresh-button:hover {
+  background: var(--iv-yellow-soft);
+  border-color: var(--iv-yellow);
+  color: var(--iv-gold-text);
+}
+
+
+/* -------------------------------------------------------------------------
+   5. ISI TABEL
+   ------------------------------------------------------------------------- */
+
+/* DIUBAH: latar judul kolom dari abu (#fafbfc) ke kuning sangat muda */
+.inventory-theme thead {
+  background: #fffbea;
+}
+
+/* DIUBAH: judul kolom 9px -> 11px, warna abu jadi emas tua, jarak lebih lega */
+.inventory-theme th {
+  font-size: 11px;
+  padding: 16px 18px;
+  color: var(--iv-gold-text);
+}
+
+/* DIUBAH: isi sel 11px -> 13px, jarak lebih lega */
+.inventory-theme td {
+  font-size: 13px;
+  padding: 16px 18px;
+}
+
+/* DIUBAH: baris disorot kursor, dari putih keabuan ke kuning sangat muda */
+.inventory-theme tbody tr:hover {
+  background: #fffdf2;
+}
+
+/* BARU: baris yang dipilih (page.tsx sudah memberi class "selected-row"
+   tapi belum ada gayanya). Latar kuning muda + garis kuning di kiri. */
+.inventory-theme tbody tr.selected-row,
+.inventory-theme tbody tr.selected-row:hover {
+  background: var(--iv-yellow-soft);
+}
+
+.inventory-theme tbody tr.selected-row td:first-child {
+  box-shadow: inset 4px 0 0 var(--iv-yellow);
+}
+
+/* DIUBAH: label ID produk, sebelumnya oranye muda (#fff2e9 / teks #e87535),
+   sekarang kuning terang dengan teks gelap; huruf 10px -> 12px */
+.inventory-theme .product-id {
+  background: var(--iv-yellow);
+  color: var(--iv-ink);
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+/* DIUBAH: kotak huruf awal produk, sebelumnya abu (#f1f2f4) + huruf oranye,
+   sekarang kuning muda + huruf emas tua; ukuran 37px -> 42px */
+.inventory-theme .product-thumbnail {
+  width: 42px;
+  height: 42px;
+  background: var(--iv-yellow-soft);
+  color: var(--iv-gold-text);
+  border: 1px solid var(--iv-yellow-line);
+  font-size: 16px;
+}
+
+/* DIUBAH: nama produk 11px -> 14px, deskripsi kecil 9px -> 12px */
+.inventory-theme .product-cell strong {
+  font-size: 14px;
+}
+
+.inventory-theme .product-cell small {
+  font-size: 12px;
+  max-width: 220px;
+}
+
+/* DIUBAH: lencana status (Available / Low Stock / Out of Stock) hanya
+   diperbesar 9px -> 11px. Warnanya sengaja TIDAK diubah karena membawa arti. */
+.inventory-theme .stock-status {
+  font-size: 11px;
+  padding: 6px 11px;
+}
+
+/* DIUBAH: tombol aksi di tabel 29px -> 34px */
+.inventory-theme .edit-button,
+.inventory-theme .delete-button {
+  width: 34px;
+  height: 34px;
+  font-size: 17px;
+}
+
+/* DIUBAH: tombol edit, sebelumnya biru (#edf3ff / #4b7bc2), sekarang kuning
+   muda; saat disorot jadi kuning penuh. Tombol hapus tetap merah. */
+.inventory-theme .edit-button {
+  background: var(--iv-yellow-soft);
+  color: var(--iv-gold-text);
+}
+
+.inventory-theme .edit-button:hover {
+  background: var(--iv-yellow);
+  color: var(--iv-ink);
+}
+
+/* DIUBAH: huruf pesan kosong dan footer tabel diperbesar (jadi 13px / 12px) */
+.inventory-theme .empty-state {
+  font-size: 13px;
+}
+
+.inventory-theme .table-footer {
+  font-size: 12px;
+}
+
+
+/* -------------------------------------------------------------------------
+   6. FORM "PRODUCT FORM"
+   ------------------------------------------------------------------------- */
+
+/* BARU: page.tsx memakai class ini tapi belum ada gayanya, itu sebabnya
+   judul "Product Form" menempel ke tabel. Sekarang diberi jarak 36px. */
+.inventory-theme .product-form-container {
+  margin-top: 36px;
+}
+
+/* BARU: baris judul form (teks kecil + judul besar) */
+.inventory-theme .form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.inventory-theme .form-heading h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-top: 6px;
+}
+
+/* BARU: menyembunyikan kotak kecil kosong di sebelah judul form. Itu "json-badge"
+   tanpa isi yang ada di page.tsx, sebelumnya terlihat sebagai noda oranye. */
+.inventory-theme .form-heading .json-badge:empty {
+  display: none;
+}
+
+/* BARU: garis kuning tebal di tepi atas kartu form; jarak dalam 28px -> 32px */
+.inventory-theme .product-form {
+  border-top: 5px solid var(--iv-yellow);
+  padding: 32px;
+}
+
+/* DIUBAH: ikon bagian form, sebelumnya oranye muda (#fff0e6), sekarang kuning
+   penuh dengan ikon gelap; ukuran 40px -> 46px */
+.inventory-theme .section-icon {
+  width: 46px;
+  height: 46px;
+  background: var(--iv-yellow);
+  color: var(--iv-ink);
+  font-size: 20px;
+}
+
+/* DIUBAH: judul bagian 14px -> 17px, deskripsi 10px -> 12px */
+.inventory-theme .form-section-title h3 {
+  font-size: 17px;
+}
+
+.inventory-theme .form-section-title p {
+  font-size: 12px;
+}
+
+/* DIUBAH: label kolom 11px -> 13px */
+.inventory-theme .form-group label {
+  font-size: 13px;
+}
+
+/* DIUBAH: kolom isian huruf 11px -> 14px, lebih lega dan sudut lebih bulat */
+.inventory-theme .form-group input,
+.inventory-theme .form-group select,
+.inventory-theme .form-group textarea {
+  font-size: 14px;
+  padding: 13px 15px;
+  border-radius: 9px;
+}
+
+/* DIUBAH: saat kolom diklik, tepi dan cahaya sebelumnya oranye (#ed7836),
+   sekarang kuning terang */
+.inventory-theme .form-group input:focus,
+.inventory-theme .form-group select:focus,
+.inventory-theme .form-group textarea:focus {
+  border-color: var(--iv-yellow);
+  box-shadow: 0 0 0 4px rgba(255, 200, 0, 0.28);
+}
+
+/* DIUBAH: teks bantuan di bawah kolom 9px -> 12px */
+.inventory-theme .form-group small {
+  font-size: 12px;
+}
+
+/* BARU: pesan hasil pencarian ID ("ID 1 belum ditemukan..." dst).
+   Sebelumnya tanpa gaya; sekarang kotak kuning muda agar menonjol. */
+.inventory-theme .form-group .id-message {
+  background: var(--iv-yellow-soft);
+  color: var(--iv-gold-text);
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 7px;
+  border-left: 3px solid var(--iv-yellow);
+}
+
+
+/* -------------------------------------------------------------------------
+   7. TOMBOL TAMBAH / UPDATE / DELETE
+   ------------------------------------------------------------------------- */
+
+/* DIUBAH: tombol lebih tinggi (46px -> 50px) dan huruf 14px -> 15px */
+.inventory-theme .crud-actions button {
+  height: 50px;
+  font-size: 15px;
+}
+
+/* DIUBAH: tombol Tambah, sebelumnya gradasi oranye (#f18a43 -> #e96e2e) dengan
+   teks putih, sekarang kuning terang dengan teks gelap supaya terbaca */
+.inventory-theme .crud-actions .button-primary {
+  background: var(--iv-yellow);
+  color: var(--iv-ink);
+  border: 1px solid #e6b400;
+  box-shadow: 0 4px 10px rgba(255, 200, 0, 0.35);
+}
+
+.inventory-theme .crud-actions .button-primary:hover:not(:disabled) {
+  background: var(--iv-yellow-hover);
+  box-shadow: 0 6px 14px rgba(255, 200, 0, 0.45);
+}
+
+/* DIUBAH: tombol Update, sebelumnya biru muda (#edf4ff / teks #3476c5),
+   sekarang kuning pucat dengan garis kuning */
+.inventory-theme .crud-actions .button-update {
+  background: var(--iv-yellow-soft);
+  color: #7a5800;
+  border: 1px solid var(--iv-yellow);
+}
+
+.inventory-theme .crud-actions .button-update:hover:not(:disabled) {
+  background: var(--iv-yellow-line);
+}
+
+/* Tombol Delete TIDAK diubah: tetap merah karena merah = tanda bahaya. */
+
+
+/* -------------------------------------------------------------------------
+   8. LAYAR KECIL (HP)
+   Aturan lama untuk HP punya prioritas lebih rendah daripada aturan baru di
+   atas, jadi di sini nilai HP dikembalikan agar tampilan HP tidak rusak.
+   ------------------------------------------------------------------------- */
+@media (max-width: 750px) {
+  .inventory-theme .search-box {
+    width: 100%;
+  }
+
+  .inventory-theme .page-heading h1 {
+    font-size: 24px;
+  }
+
+  .inventory-theme .product-form {
+    padding: 20px;
+  }
+}

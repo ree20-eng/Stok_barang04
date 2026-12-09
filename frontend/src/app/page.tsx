@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -14,6 +13,7 @@ type Product = {
     description?: string;
     price: number;
     stock: number;
+    reject?: number;
   };
 };
 
@@ -24,6 +24,7 @@ type ProductForm = {
   description: string;
   price: string;
   stock: string;
+  reject: string;
 };
 
 const emptyForm: ProductForm = {
@@ -33,6 +34,7 @@ const emptyForm: ProductForm = {
   description: "",
   price: "",
   stock: "",
+  reject: "0",
 };
 
 export default function Home() {
@@ -276,6 +278,7 @@ export default function Home() {
           description: data.item.description || "",
           price: String(data.item.price),
           stock: String(data.item.stock),
+          reject: String(data.item.reject ?? 0),
         });
 
         setFoundProduct(true);
@@ -311,6 +314,7 @@ export default function Home() {
       description: form.description.trim(),
       price: Number(form.price),
       stock: Number(form.stock),
+      reject: Number(form.reject || 0),
     };
 
     if (
@@ -321,7 +325,9 @@ export default function Home() {
       !Number.isFinite(payload.price) ||
       payload.price < 0 ||
       !Number.isInteger(payload.stock) ||
-      payload.stock < 0
+      payload.stock < 0 ||
+      !Number.isInteger(payload.reject) ||
+      payload.reject < 0
     ) {
       throw new Error("Periksa kembali data produk.");
     }
@@ -512,6 +518,7 @@ export default function Home() {
       description: product.item.description || "",
       price: String(product.item.price),
       stock: String(product.item.stock),
+      reject: String(product.item.reject ?? 0),
     });
 
     setFoundProduct(true);
@@ -556,6 +563,11 @@ export default function Home() {
   const lowStock = products.filter(
     (product) => product.item.stock <= 5
   ).length;
+
+  const totalReject = products.reduce(
+    (total, product) => total + (product.item.reject ?? 0),
+    0
+  );
 
   // =====================================
   // SEARCH
@@ -683,13 +695,7 @@ export default function Home() {
           </div>
         </header>
 
-        {/* DIUBAH: ditambah class "inventory-theme" yang hanya aktif di halaman Inventory,
-          supaya tema kuning tidak mengubah Dashboard. Sebelumnya: className="page-content" */}
-        <div
-          className={`page-content ${
-            activePage === "inventory" ? "inventory-theme" : ""
-          }`}
-        >
+        <div className="page-content">
           {error && (
             <div className="alert alert-error">
               <span>!</span>
@@ -730,42 +736,55 @@ export default function Home() {
 
           {activePage === "dashboard" && (
             <div className="stats-grid">
-              <div className="stat-card">
-                <div className="stat-top">
-                  <span>Total Products</span>
-                  <div className="stat-icon orange">▤</div>
+              <div className="stats-row stats-row-top">
+                <div className="stat-card">
+                  <div className="stat-top">
+                    <span>Total Products</span>
+                    <div className="stat-icon orange">▤</div>
+                  </div>
+                  <h2>{totalProducts}</h2>
+                  <p>Produk terdaftar</p>
                 </div>
-                <h2>{totalProducts}</h2>
-                <p>Produk terdaftar</p>
+
+                <div className="stat-card">
+                  <div className="stat-top">
+                    <span>Total Stock</span>
+                    <div className="stat-icon blue">▦</div>
+                  </div>
+                  <h2>{totalStock}</h2>
+                  <p>Unit tersedia</p>
+                </div>
+
+                <div className="stat-card stat-reject-card">
+                  <div className="stat-top">
+                    <span>Rejected Items</span>
+                    <div className="stat-icon red stat-reject-badge">×</div>
+                  </div>
+                  <h2>{totalReject}</h2>
+                  <p>Barang reject / rusak</p>
+                </div>
               </div>
 
-              <div className="stat-card">
-                <div className="stat-top">
-                  <span>Total Stock</span>
-                  <div className="stat-icon blue">▦</div>
+              <div className="stats-row stats-row-bottom">
+                <div className="stat-card">
+                  <div className="stat-top">
+                    <span>Low Stock</span>
+                    <div className="stat-icon red">!</div>
+                  </div>
+                  <h2>{lowStock}</h2>
+                  <p>Produk stok ≤ 5</p>
                 </div>
-                <h2>{totalStock}</h2>
-                <p>Unit tersedia</p>
-              </div>
 
-              <div className="stat-card">
-                <div className="stat-top">
-                  <span>Inventory Value</span>
-                  <div className="stat-icon green">Rp</div>
+                <div className="stat-card stat-value-card">
+                  <div className="stat-top">
+                    <span>Inventory Value</span>
+                    <div className="stat-icon green">Rp</div>
+                  </div>
+                  <h2 className="value-number">
+                    {formatRupiah(totalValue)}
+                  </h2>
+                  <p>Estimasi nilai stok</p>
                 </div>
-                <h2 className="value-number">
-                  {formatRupiah(totalValue)}
-                </h2>
-                <p>Estimasi nilai stok</p>
-              </div>
-
-              <div className="stat-card">
-                <div className="stat-top">
-                  <span>Low Stock</span>
-                  <div className="stat-icon red">!</div>
-                </div>
-                <h2>{lowStock}</h2>
-                <p>Produk stok ≤ 5</p>
               </div>
             </div>
           )}
@@ -973,7 +992,6 @@ export default function Home() {
                 <div>
                   <span className="eyebrow">PRODUCT MANAGEMENT</span>
                   <h2>Product Form</h2>
-                  
                 </div>
 
                 <span className="json-badge"></span>
@@ -1082,6 +1100,19 @@ export default function Home() {
                     />
                   </div>
 
+                  <div className="form-group">
+                    <label>Reject Quantity</label>
+                    <input
+                      type="number"
+                      placeholder="Contoh: 2"
+                      value={form.reject}
+                      min="0"
+                      onChange={(e) =>
+                        updateForm("reject", e.target.value)
+                      }
+                    />
+                  </div>
+
                   <div className="form-group full-width">
                     <label>Product Description</label>
                     <textarea
@@ -1135,8 +1166,6 @@ export default function Home() {
                     × Delete
                   </button>
                 </div>
-
-              
               </form>
             </div>
           )}

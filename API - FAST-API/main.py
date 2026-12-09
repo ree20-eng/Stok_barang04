@@ -1,4 +1,3 @@
-
 from fastapi import FastAPI, HTTPException, Depends, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.middleware.cors import CORSMiddleware
@@ -62,6 +61,7 @@ class Item(BaseModel):
     description: Optional[str] = ""
     price: float = Field(..., ge=0)
     stock: int = Field(default=0, ge=0)
+    reject: int = Field(default=0, ge=0)
 
 
 # =====================================

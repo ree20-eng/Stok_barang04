@@ -1,26 +1,1449 @@
-@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "DM Sans", sans-serif;
+  background: #f6f7f9;
+  color: #20232b;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 245px;
+  min-height: 100vh;
+  background: #17191f;
+  color: #fff;
+  padding: 30px 19px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+  margin-bottom: 55px;
+}
+
+.brand-logo,
+.loading-logo {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  background: #f47b35;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-family: "Manrope", sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.brand h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  letter-spacing: 1.2px;
+}
+
+.brand span {
+  display: block;
+  color: #8d929d;
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  margin-top: 3px;
+}
+
+.sidebar-label {
+  color: #747985;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 0 12px;
+  margin-bottom: 14px;
+}
+
+.nav-item {
+  border: 0;
+  background: transparent;
+  color: #a7aab3;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 14px;
+  border-radius: 9px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 7px;
+  transition: 0.2s;
+}
+
+.nav-item span {
+  font-size: 18px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  color: white;
+  background: #2c2e35;
+}
+
+.nav-item.active {
+  border-left: 3px solid #f47b35;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.connection-indicator {
+  border: 1px solid #343740;
+  background: #202229;
+  border-radius: 10px;
+  padding: 13px 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.connection-dot {
+  width: 8px;
+  height: 8px;
+  background: #3dc98b;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #3dc98b80;
+}
+
+.connection-indicator strong {
+  display: block;
+  font-size: 11px;
+}
+
+.connection-indicator small {
+  display: block;
+  color: #9095a0;
+  font-size: 9px;
+  margin-top: 4px;
+}
+
+.sidebar-footer {
+  color: #656a75;
+  text-align: center;
+  font-size: 9px;
+  margin-top: 22px;
+  letter-spacing: 1px;
+}
+
+/* MAIN */
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  height: 76px;
+  background: white;
+  border-bottom: 1px solid #eceef1;
+  padding: 0 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.breadcrumb {
+  color: #9a9da6;
+  font-size: 12px;
+}
+
+.topbar strong {
+  font-size: 12px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.admin-avatar {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: #fff0e6;
+  color: #e66e2c;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.admin-info strong,
+.admin-info span {
+  display: block;
+}
+
+.admin-info strong {
+  font-size: 11px;
+}
+
+.admin-info span {
+  font-size: 10px;
+  color: #999da6;
+  margin-top: 3px;
+}
+
+.page-content {
+  padding: 38px 42px;
+  max-width: 1600px;
+  margin: auto;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: #e87939;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.page-heading h1 {
+  font-family: "Manrope", sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  margin-top: 7px;
+}
+
+.page-heading p {
+  color: #9296a0;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+/* BUTTONS */
+
+.button-primary {
+  border: none;
+  background: #ed7836;
+  color: white;
+  padding: 12px 19px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.button-primary:hover {
+  background: #d96323;
+  transform: translateY(-1px);
+}
+
+.button-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button-primary span {
+  font-size: 17px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+
+.button-secondary {
+  border: 1px solid #e2e4e9;
+  background: white;
+  color: #4c505a;
+  padding: 11px 17px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.button-secondary:hover {
+  background: #f6f7f9;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: white;
+  border: 1px solid #eceef1;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 0;
+  box-shadow: 0 3px 12px #1a233008;
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #777c87;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.stat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.stat-icon.orange {
+  color: #ed7836;
+  background: #fff0e6;
+}
+
+.stat-icon.blue {
+  color: #4788d9;
+  background: #eaf2ff;
+}
+
+.stat-icon.green {
+  color: #27a879;
+  background: #e7f8f1;
+}
+
+.stat-icon.red {
+  color: #df5b5b;
+  background: #ffeded;
+}
+
+.stat-card h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 27px;
+  margin-top: 18px;
+  letter-spacing: -0.8px;
+}
+
+.stat-card p {
+  color: #a0a3ab;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.stat-card .value-number {
+  font-size: 19px;
+  letter-spacing: -0.5px;
+}
+
+/* INVENTORY TABLE */
+
+.inventory-panel {
+  background: white;
+  border: 1px solid #eceef1;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #1a233008;
+  overflow: hidden;
+}
+
+.panel-heading {
+  padding: 22px 23px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-bottom: 1px solid #eff0f2;
+}
+
+.panel-heading h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+}
+
+.panel-heading p {
+  color: #9a9da6;
+  font-size: 10px;
+  margin-top: 5px;
+}
+
+.table-tools {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.search-box {
+  height: 36px;
+  width: 235px;
+  border: 1px solid #e7e8ec;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+}
+
+.search-box span {
+  font-size: 19px;
+  color: #999da6;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 10px;
+  color: #343741;
+}
+
+.refresh-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e7e8ec;
+  background: white;
+  border-radius: 7px;
+  font-size: 19px;
+  color: #777c87;
+}
+
+.refresh-button:hover {
+  background: #f7f7f8;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
+}
+
+thead {
+  background: #fafbfc;
+}
+
+th {
+  padding: 14px 16px;
+  color: #9296a0;
+  font-size: 9px;
+  letter-spacing: 0.7px;
+  text-align: left;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+td {
+  padding: 14px 16px;
+  border-top: 1px solid #f0f1f3;
+  font-size: 11px;
+  color: #565a64;
+  white-space: nowrap;
+}
+
+tbody tr:hover {
+  background: #fdfdfd;
+}
+
+.product-id {
+  color: #e87535;
+  font-weight: 800;
+  background: #fff2e9;
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 10px;
+}
+
+.product-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-thumbnail {
+  width: 37px;
+  height: 37px;
+  border-radius: 8px;
+  background: #f1f2f4;
+  color: #ed7836;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.product-cell strong {
+  display: block;
+  color: #343741;
+  font-size: 11px;
+}
+
+.product-cell small {
+  display: block;
+  color: #a0a3ab;
+  font-size: 9px;
+  margin-top: 4px;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.price-cell {
+  font-weight: 700;
+  color: #343741;
+}
+
+.stock-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.stock-status.available {
+  background: #e7f8f0;
+  color: #23956c;
+}
+
+.stock-status.low {
+  background: #fff3df;
+  color: #c58a2a;
+}
+
+.stock-status.out {
+  background: #ffebeb;
+  color: #d64d4d;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 7px;
+}
+
+.edit-button,
+.delete-button {
+  width: 29px;
+  height: 29px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.edit-button {
+  background: #edf3ff;
+  color: #4b7bc2;
+}
+
+.delete-button {
+  background: #fff0f0;
+  color: #d65a5a;
+}
+
+.edit-button:hover {
+  background: #dce9ff;
+}
+
+.delete-button:hover {
+  background: #ffdddd;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 35px;
+  color: #999da6;
+}
+
+.table-footer {
+  padding: 14px 22px;
+  border-top: 1px solid #eff0f2;
+  display: flex;
+  justify-content: space-between;
+  color: #9a9da6;
+  font-size: 10px;
+}
+
+/* PRODUCT FORM */
+#inventory-form {
+  scroll-margin-top: 25px;
+}
+.form-page {
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.product-form {
+  background: white;
+  border: 1px solid #eceef1;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 3px 12px #1a233008;
+}
+
+.form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #eff0f2;
+  margin-bottom: 24px;
+}
+
+.section-icon {
+  width: 40px;
+  height: 40px;
+  background: #fff0e6;
+  color: #ed7836;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  font-size: 18px;
+}
+
+.form-section-title h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+}
+
+.form-section-title p {
+  color: #999da6;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: #444852;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  border: 1px solid #e3e5e9;
+  background: #fff;
+  border-radius: 7px;
+  padding: 12px 13px;
+  font-size: 11px;
+  color: #343741;
+  outline: none;
+  transition: 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #ed7836;
+  box-shadow: 0 0 0 3px #ed783615;
+}
+
+.form-group input:disabled {
+  background: #f3f4f6;
+  color: #9296a0;
+  cursor: not-allowed;
+}
+
+.form-group small {
+  color: #a0a3ab;
+  font-size: 9px;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-actions {
+  border-top: 1px solid #eff0f2;
+  margin-top: 27px;
+  padding-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* JSON PREVIEW - COMPACT SPACING */
+
+.json-preview-panel {
+  width: 100%;
+  margin-top: 20px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e9edf2;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(20, 30, 50, 0.04);
+}
+
+.json-preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.json-preview-header h2 {
+  margin: 0 0 3px;
+  color: #202938;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.json-preview-header p {
+  margin: 0;
+  color: #9299a5;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.json-badge {
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #fff1e8;
+  color: #e97836;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.json-content {
+  width: 100%;
+  min-height: 90px;
+  max-height: 300px;
+  margin: 0;
+  padding: 14px 18px;
+  overflow: auto;
+  background: #f7f8fa;
+  border: 1px solid #e8ebf0;
+  border-radius: 9px;
+  color: #344054;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+
+.json-content::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.json-content::-webkit-scrollbar-thumb {
+  background: #c7cdd6;
+  border-radius: 10px;
+}
+
+
+/* CRUD BUTTON DESIGN */
+
+.crud-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid #edf0f4;
+  flex-wrap: wrap;
+}
+
+.crud-actions button {
+  appearance: none;
+  border: none;
+  outline: none;
+  min-width: 125px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 3px 8px rgba(20, 30, 50, 0.06);
+}
+
+/* TAMBAH */
+
+.crud-actions .button-primary {
+  background: linear-gradient(135deg, #f18a43, #e96e2e);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(233, 110, 46, 0.2);
+}
+
+.crud-actions .button-primary:hover:not(:disabled) {
+  background: #dc6429;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(233, 110, 46, 0.25);
+}
+
+/* UPDATE */
+
+.crud-actions .button-update {
+  background: #edf4ff;
+  color: #3476c5;
+  border: 1px solid #d8e7fa;
+}
+
+.crud-actions .button-update:hover:not(:disabled) {
+  background: #dceaff;
+  transform: translateY(-2px);
+}
+
+/* DELETE */
+
+.crud-actions .button-delete {
+  background: #fff0f0;
+  color: #d94c4c;
+  border: 1px solid #f8dada;
+}
+
+.crud-actions .button-delete:hover:not(:disabled) {
+  background: #ffe1e1;
+  transform: translateY(-2px);
+}
+
+
+
+.crud-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+
+
+@media (max-width: 600px) {
+  .crud-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .crud-actions button {
+    width: 100%;
+  }
+}
+
+
+.alert {
+  padding: 13px 16px;
+  border-radius: 8px;
+  font-size: 11px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alert button {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  font-size: 19px;
+}
+
+.alert-error {
+  background: #fff0f0;
+  color: #c34f4f;
+}
+
+.alert-success {
+  background: #eaf8f1;
+  color: #23845f;
+}
+
+
+#inventory-form {
+  scroll-margin-top: 25px;
+}
+
+[id^="product-row-"] {
+  scroll-margin-top: 100px;
+}
+
+
+.loading-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: #17191f;
+  color: white;
+}
+
+.loading-screen h2 {
+  font-family: "Manrope", sans-serif;
+  letter-spacing: 2px;
+  font-size: 18px;
+  margin-top: 16px;
+}
+
+.loading-screen p {
+  color: #999da6;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .page-content {
+    padding: 30px 25px;
+  }
+
+  .topbar {
+    padding: 0 25px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 750px) {
+  .sidebar {
+    width: 70px;
+    padding: 20px 10px;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .brand > div:last-child,
+  .sidebar-label,
+  .nav-item:not(.active),
+  .nav-item {
+    font-size: 0;
+  }
+
+  .nav-item {
+    justify-content: center;
+    padding: 13px 5px;
+  }
+
+  .nav-item span {
+    font-size: 19px;
+  }
+
+  .connection-indicator {
+    justify-content: center;
+    padding: 12px 5px;
+  }
+
+  .connection-indicator div,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .topbar {
+    padding: 0 15px;
+  }
+
+  .page-content {
+    padding: 25px 15px;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+  }
+
+  .page-heading h1 {
+    font-size: 21px;
+  }
+
+  .stats-grid {
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card h2 {
+    font-size: 22px;
+  }
+
+  .panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .table-tools,
+  .search-box {
+    width: 100%;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .product-form {
+    padding: 18px;
+  }
+}
+
+
+
+
+/* =========================================================================
+   TEMA INVENTORY: KUNING TERANG & PUTIH
+   -------------------------------------------------------------------------
+   CARA PAKAI
+   Tempel SELURUH blok ini di PALING BAWAH file globals.css.
+   Jangan mengubah aturan lama yang ada di atasnya.
+
+   KENAPA AMAN UNTUK DASHBOARD DAN SIDEBAR
+   Semua aturan di bawah diawali ".inventory-theme". Class ini hanya dipasang
+   oleh page.tsx saat halaman Inventory dibuka, jadi Dashboard dan sidebar
+   tidak ikut berubah.
+
+   TANDA PERUBAHAN
+   DIUBAH = mengganti tampilan yang sudah ada (warna / ukuran), nilai lama
+            ditulis di komentar
+   BARU   = gaya yang sebelumnya belum ada di CSS
+   ========================================================================= */
+
+
+/* -------------------------------------------------------------------------
+   1. VARIABEL WARNA
+   ------------------------------------------------------------------------- */
+
+/* BARU: variabel warna tema. Mau ganti warna? Cukup ubah di sini. */
+.inventory-theme {
+  --iv-yellow: #ffc800;        /* kuning terang utama */
+  --iv-yellow-hover: #f2b800;  /* kuning saat kursor di atas tombol */
+  --iv-yellow-soft: #fff8d6;   /* kuning sangat muda untuk latar */
+  --iv-yellow-line: #ffe27a;   /* kuning muda untuk garis tepi */
+  --iv-gold-text: #8a6500;     /* emas tua, untuk teks kecil agar terbaca di atas putih */
+  --iv-ink: #1f2430;           /* teks gelap di atas latar kuning */
+}
+
+
+/* -------------------------------------------------------------------------
+   2. NOTIFIKASI (ditambah / diupdate / dihapus)
+   ------------------------------------------------------------------------- */
+
+/* DIUBAH: huruf notifikasi 11px -> 14px (berlaku untuk sukses dan error) */
+.inventory-theme .alert {
+  font-size: 14px;
+  padding: 15px 18px;
+}
+
+/* DIUBAH: notifikasi sukses, sebelumnya hijau (#eaf8f1 / teks #23845f),
+   sekarang kuning terang. Notifikasi error tetap merah. */
+.inventory-theme .alert-success {
+  background: var(--iv-yellow-soft);
+  color: #5c4300;
+  border: 1px solid var(--iv-yellow);
+  border-left: 6px solid var(--iv-yellow);
+}
+
+/* DIUBAH: ikon centang di notifikasi sukses jadi bulatan kuning */
+.inventory-theme .alert-success span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--iv-yellow);
+  color: var(--iv-ink);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+
+/* -------------------------------------------------------------------------
+   3. JUDUL HALAMAN
+   ------------------------------------------------------------------------- */
+
+/* DIUBAH: teks kecil "PRODUCT MANAGEMENT", sebelumnya oranye (#e87939),
+   sekarang emas tua; ukuran 10px -> 11px */
+.inventory-theme .eyebrow {
+  color: var(--iv-gold-text);
+  font-size: 11px;
+}
+
+/* DIUBAH: judul besar 27px -> 32px */
+.inventory-theme .page-heading h1 {
+  font-size: 32px;
+}
+
+/* DIUBAH: kalimat deskripsi 12px -> 14px */
+.inventory-theme .page-heading p {
+  font-size: 14px;
+}
+
+
+/* -------------------------------------------------------------------------
+   4. KARTU TABEL "ALL PRODUCTS"
+   ------------------------------------------------------------------------- */
+
+/* BARU: garis kuning tebal di tepi atas kartu tabel */
+.inventory-theme .inventory-panel {
+  border-top: 5px solid var(--iv-yellow);
+}
+
+/* DIUBAH: judul kartu 15px -> 18px, deskripsi 10px -> 12px */
+.inventory-theme .panel-heading h2 {
+  font-size: 18px;
+}
+
+.inventory-theme .panel-heading p {
+  font-size: 12px;
+}
+
+/* DIUBAH: kotak pencarian lebih besar (235px -> 290px, tinggi 36px -> 42px),
+   huruf 10px -> 13px */
+.inventory-theme .search-box {
+  width: 290px;
+  height: 42px;
+}
+
+.inventory-theme .search-box input {
+  font-size: 13px;
+}
+
+/* BARU: saat kotak pencarian diklik, tepinya menyala kuning */
+.inventory-theme .search-box:focus-within {
+  border-color: var(--iv-yellow);
+  box-shadow: 0 0 0 3px rgba(255, 200, 0, 0.3);
+}
+
+/* DIUBAH: tombol refresh 36px -> 42px; saat disorot jadi kuning muda */
+.inventory-theme .refresh-button {
+  width: 42px;
+  height: 42px;
+}
+
+.inventory-theme .refresh-button:hover {
+  background: var(--iv-yellow-soft);
+  border-color: var(--iv-yellow);
+  color: var(--iv-gold-text);
+}
+
+
+/* -------------------------------------------------------------------------
+   5. ISI TABEL
+   ------------------------------------------------------------------------- */
+
+/* DIUBAH: latar judul kolom dari abu (#fafbfc) ke kuning sangat muda */
+.inventory-theme thead {
+  background: #fffbea;
+}
+
+/* DIUBAH: judul kolom 9px -> 11px, warna abu jadi emas tua, jarak lebih lega */
+.inventory-theme th {
+  font-size: 11px;
+  padding: 16px 18px;
+  color: var(--iv-gold-text);
+}
+
+/* DIUBAH: isi sel 11px -> 13px, jarak lebih lega */
+.inventory-theme td {
+  font-size: 13px;
+  padding: 16px 18px;
+}
+
+/* DIUBAH: baris disorot kursor, dari putih keabuan ke kuning sangat muda */
+.inventory-theme tbody tr:hover {
+  background: #fffdf2;
+}
+
+/* BARU: baris yang dipilih (page.tsx sudah memberi class "selected-row"
+   tapi belum ada gayanya). Latar kuning muda + garis kuning di kiri. */
+.inventory-theme tbody tr.selected-row,
+.inventory-theme tbody tr.selected-row:hover {
+  background: var(--iv-yellow-soft);
+}
+
+.inventory-theme tbody tr.selected-row td:first-child {
+  box-shadow: inset 4px 0 0 var(--iv-yellow);
+}
+
+/* DIUBAH: label ID produk, sebelumnya oranye muda (#fff2e9 / teks #e87535),
+   sekarang kuning terang dengan teks gelap; huruf 10px -> 12px */
+.inventory-theme .product-id {
+  background: var(--iv-yellow);
+  color: var(--iv-ink);
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+/* DIUBAH: kotak huruf awal produk, sebelumnya abu (#f1f2f4) + huruf oranye,
+   sekarang kuning muda + huruf emas tua; ukuran 37px -> 42px */
+.inventory-theme .product-thumbnail {
+  width: 42px;
+  height: 42px;
+  background: var(--iv-yellow-soft);
+  color: var(--iv-gold-text);
+  border: 1px solid var(--iv-yellow-line);
+  font-size: 16px;
+}
+
+/* DIUBAH: nama produk 11px -> 14px, deskripsi kecil 9px -> 12px */
+.inventory-theme .product-cell strong {
+  font-size: 14px;
+}
+
+.inventory-theme .product-cell small {
+  font-size: 12px;
+  max-width: 220px;
+}
+
+/* DIUBAH: lencana status (Available / Low Stock / Out of Stock) hanya
+   diperbesar 9px -> 11px. Warnanya sengaja TIDAK diubah karena membawa arti. */
+.inventory-theme .stock-status {
+  font-size: 11px;
+  padding: 6px 11px;
+}
+
+/* DIUBAH: tombol aksi di tabel 29px -> 34px */
+.inventory-theme .edit-button,
+.inventory-theme .delete-button {
+  width: 34px;
+  height: 34px;
+  font-size: 17px;
+}
+
+/* DIUBAH: tombol edit, sebelumnya biru (#edf3ff / #4b7bc2), sekarang kuning
+   muda; saat disorot jadi kuning penuh. Tombol hapus tetap merah. */
+.inventory-theme .edit-button {
+  background: var(--iv-yellow-soft);
+  color: var(--iv-gold-text);
+}
+
+.inventory-theme .edit-button:hover {
+  background: var(--iv-yellow);
+  color: var(--iv-ink);
+}
+
+/* DIUBAH: huruf pesan kosong dan footer tabel diperbesar (jadi 13px / 12px) */
+.inventory-theme .empty-state {
+  font-size: 13px;
+}
+
+.inventory-theme .table-footer {
+  font-size: 12px;
+}
+
+
+/* -------------------------------------------------------------------------
+   6. FORM "PRODUCT FORM"
+   ------------------------------------------------------------------------- */
+
+/* BARU: page.tsx memakai class ini tapi belum ada gayanya, itu sebabnya
+   judul "Product Form" menempel ke tabel. Sekarang diberi jarak 36px. */
+.inventory-theme .product-form-container {
+  margin-top: 36px;
+}
+
+/* BARU: baris judul form (teks kecil + judul besar) */
+.inventory-theme .form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.inventory-theme .form-heading h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-top: 6px;
+}
+
+/* BARU: menyembunyikan kotak kecil kosong di sebelah judul form. Itu "json-badge"
+   tanpa isi yang ada di page.tsx, sebelumnya terlihat sebagai noda oranye. */
+.inventory-theme .form-heading .json-badge:empty {
+  display: none;
+}
+
+/* BARU: garis kuning tebal di tepi atas kartu form; jarak dalam 28px -> 32px */
+.inventory-theme .product-form {
+  border-top: 5px solid var(--iv-yellow);
+  padding: 32px;
+}
+
+/* DIUBAH: ikon bagian form, sebelumnya oranye muda (#fff0e6), sekarang kuning
+   penuh dengan ikon gelap; ukuran 40px -> 46px */
+.inventory-theme .section-icon {
+  width: 46px;
+  height: 46px;
+  background: var(--iv-yellow);
+  color: var(--iv-ink);
+  font-size: 20px;
+}
+
+/* DIUBAH: judul bagian 14px -> 17px, deskripsi 10px -> 12px */
+.inventory-theme .form-section-title h3 {
+  font-size: 17px;
+}
+
+.inventory-theme .form-section-title p {
+  font-size: 12px;
+}
+
+/* DIUBAH: label kolom 11px -> 13px */
+.inventory-theme .form-group label {
+  font-size: 13px;
+}
+
+/* DIUBAH: kolom isian huruf 11px -> 14px, lebih lega dan sudut lebih bulat */
+.inventory-theme .form-group input,
+.inventory-theme .form-group select,
+.inventory-theme .form-group textarea {
+  font-size: 14px;
+  padding: 13px 15px;
+  border-radius: 9px;
+}
+
+/* DIUBAH: saat kolom diklik, tepi dan cahaya sebelumnya oranye (#ed7836),
+   sekarang kuning terang */
+.inventory-theme .form-group input:focus,
+.inventory-theme .form-group select:focus,
+.inventory-theme .form-group textarea:focus {
+  border-color: var(--iv-yellow);
+  box-shadow: 0 0 0 4px rgba(255, 200, 0, 0.28);
+}
+
+/* DIUBAH: teks bantuan di bawah kolom 9px -> 12px */
+.inventory-theme .form-group small {
+  font-size: 12px;
+}
+
+/* BARU: pesan hasil pencarian ID ("ID 1 belum ditemukan..." dst).
+   Sebelumnya tanpa gaya; sekarang kotak kuning muda agar menonjol. */
+.inventory-theme .form-group .id-message {
+  background: var(--iv-yellow-soft);
+  color: var(--iv-gold-text);
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 7px;
+  border-left: 3px solid var(--iv-yellow);
+}
+
+
+/* -------------------------------------------------------------------------
+   7. TOMBOL TAMBAH / UPDATE / DELETE
+   ------------------------------------------------------------------------- */
+
+/* DIUBAH: tombol lebih tinggi (46px -> 50px) dan huruf 14px -> 15px */
+.inventory-theme .crud-actions button {
+  height: 50px;
+  font-size: 15px;
+}
+
+/* DIUBAH: tombol Tambah, sebelumnya gradasi oranye (#f18a43 -> #e96e2e) dengan
+   teks putih, sekarang kuning terang dengan teks gelap supaya terbaca */
+.inventory-theme .crud-actions .button-primary {
+  background: var(--iv-yellow);
+  color: var(--iv-ink);
+  border: 1px solid #e6b400;
+  box-shadow: 0 4px 10px rgba(255, 200, 0, 0.35);
+}
+
+.inventory-theme .crud-actions .button-primary:hover:not(:disabled) {
+  background: var(--iv-yellow-hover);
+  box-shadow: 0 6px 14px rgba(255, 200, 0, 0.45);
+}
+
+/* DIUBAH: tombol Update, sebelumnya biru muda (#edf4ff / teks #3476c5),
+   sekarang kuning pucat dengan garis kuning */
+.inventory-theme .crud-actions .button-update {
+  background: var(--iv-yellow-soft);
+  color: #7a5800;
+  border: 1px solid var(--iv-yellow);
+}
+
+.inventory-theme .crud-actions .button-update:hover:not(:disabled) {
+  background: var(--iv-yellow-line);
+}
+
+/* Tombol Delete TIDAK diubah: tetap merah karena merah = tanda bahaya. */
+
+
+/* -------------------------------------------------------------------------
+   8. LAYAR KECIL (HP)
+   Aturan lama untuk HP punya prioritas lebih rendah daripada aturan baru di
+   atas, jadi di sini nilai HP dikembalikan agar tampilan HP tidak rusak.
+   ------------------------------------------------------------------------- */
+@media (max-width: 750px) {
+  .inventory-theme .search-box {
+    width: 100%;
+  }
+
+  .inventory-theme .page-heading h1 {
+    font-size: 24px;
+  }
+
+  .inventory-theme .product-form {
+    padding: 20px;
+  }
 }
